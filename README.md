@@ -83,7 +83,7 @@ python3 ~/.agents/skills/no-ai-slop-ko/scripts/check_edit.py 원문.txt 편집�
 |---|---|---|---|
 | 규격 | [ste-ko](https://github.com/robfold/ste-ko) | 규칙 73개와 표면 4개 | 무엇이 위반인지 번호로 판정할 때 |
 | `대화` 표면 | STE-KO 10.3-10.5, 10.15-10.17 | 답변과 업무 메시지 문체 | 별도 구현체 없음 |
-| `UI` 표면 | [ux-writing-ko](https://github.com/robfold/ux-writing-ko) | 제품 말투와 화면 문구 | 버튼, 오류, 빈 화면을 쓸 때 |
+| `UI` 표면 | 화면 문구 | 제품 말투와 화면 문구 | 버튼, 오류, 빈 화면을 쓸 때 |
 | 표면 무관 | [no-ai-slop-ko](https://github.com/robfold/no-ai-slop-ko) | 편집 도구 | 사람이 쓴 초안을 다듬을 때 |
 
 **이 스킬만 표면 규칙을 적용하지 않습니다.** 나머지는 우리가 쓰는 글을 다루지만 이 스킬은 남이 쓴 글을 다룹니다. 어절 상한과 종결어미 통일을 남의 초안에 강제하면 목소리가 사라집니다. STE-KO 규칙 번호는 지적할 때만 쓰고, 판단은 사람에게 남깁니다.
