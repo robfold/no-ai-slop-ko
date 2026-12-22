@@ -11,6 +11,7 @@ SKILL = SKILL_DIR / "SKILL.md"
 README = ROOT / "README.md"
 PATTERNS = SKILL_DIR / "references" / "korean-patterns.md"
 RESEARCH = SKILL_DIR / "references" / "research.md"
+OVER_EDIT = SKILL_DIR / "references" / "over-edit-failures.md"
 EVAL = SKILL_DIR / "eval.md"
 SCRIPT = SKILL_DIR / "scripts" / "check_edit.py"
 
@@ -34,7 +35,7 @@ class SkillStructureTest(unittest.TestCase):
         self.assertIn("description:", skill.split("---")[1])
 
     def test_required_files_exist(self):
-        for path in (PATTERNS, RESEARCH, EVAL, SCRIPT):
+        for path in (PATTERNS, RESEARCH, OVER_EDIT, EVAL, SCRIPT):
             with self.subTest(path=path.name):
                 self.assertTrue(path.exists())
 
@@ -43,8 +44,16 @@ class SkillStructureTest(unittest.TestCase):
         self.assertEqual([n for n, _ in headings], ["1", "2", "3", "4", "5", "6", "7"])
         self.assertEqual(headings[-1][1], "고치지 말 것")
 
+    def test_eval_links_over_edit_casebook(self):
+        eval_text = EVAL.read_text(encoding="utf-8")
+        self.assertIn("references/over-edit-failures.md", eval_text)
+        casebook = OVER_EDIT.read_text(encoding="utf-8")
+        self.assertIn("스크립트가 못 잡는 실패", casebook)
+        self.assertIn("F01", casebook)
+        self.assertIn("F15", casebook)
+
     def test_relative_links_resolve(self):
-        for doc in (README, SKILL, PATTERNS, RESEARCH, EVAL):
+        for doc in (README, SKILL, PATTERNS, RESEARCH, OVER_EDIT, EVAL):
             text = doc.read_text(encoding="utf-8")
             for target in re.findall(r"\]\(([^)]+)\)", text):
                 if target.startswith(("http://", "https://", "#")):
