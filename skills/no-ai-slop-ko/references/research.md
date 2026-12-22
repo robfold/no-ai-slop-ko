@@ -63,6 +63,29 @@ Beyond Surface Cues 연구는 LLM 5종이 쓰거나 다듬은 글로 탐지기�
 
 정제된 사람 글도 AI로 판정될 수 있다. 사람이 쓴 글과 LLM이 다듬은 사람 글은 잘 갈리지 않는다. 그래서 이 스킬은 탐지할 때 점수를 매기지 않고 AI 작성 여부를 추측하지 않는다. 패턴의 위치, 이유, 수정 방향만 낸다.
 
+## 4. 표현 단위 실측 (2026-12-23 확인)
+
+발표된 연구는 쉼표, 띄어쓰기, 격식, 담화표지 같은 층위를 쟀다. 개별 표현의 사람/LLM 빈도를 보고한 연구는 찾지 못했다. 아래는 공개 데이터로 직접 센 값이다.
+
+KatFish 데이터셋에서 에세이와 초록을 사람과 LLM 4종으로 나눠 셌다. ZDL 공개 글 249편(2026-05-17~2026-12-22)은 작성 주체가 표시돼 있지 않아 오탐 점검에만 썼다.
+
+| 표현 | 에세이 사람 | 에세이 LLM | 초록 사람 | 초록 LLM |
+|---|---|---|---|---|
+| `함으로써` | 0.09 | 2.70 | 0.49 | 2.84 |
+| `~하는 것이 중요하다` | 0.17 | 4.83 | 0.00 | 0.39 |
+| `다양한` | 1.12 | 11.57 | 6.38 | 11.27 |
+
+단위는 1만 자당 횟수다. 에세이는 사람 181편(116,208자), LLM 590편(540,146자)이다. 초록은 사람 100편(40,736자), LLM 278편(126,908자)이다.
+
+차이가 없었던 표현도 있다. `~하게 된다`는 에세이에서 사람 0.69, LLM 0.54였다. `~에 있어서`는 사람 0.60, LLM 0.37이었다. `여러분`은 사람 에세이 4편에만 나왔다. 그래서 이 표현들은 패턴에 넣지 않았다.
+
+한계: 사람 에세이는 학생 글이고 LLM은 2024년 모델이다. SNS 글은 세지 못했다.
+
+### 다른 한국어 연구
+
+- 박서윤 외(2024)는 고등학생 에세이와 GPT-4 에세이를 비교해 품사 빈도, 어휘 다양도, 어휘 밀도에서 유의한 차이를 보고했다(초록 기준).
+- 박종향·김은영(2025)은 대학 과제물 69편을 비교해 AI 활용 글이 더 짧고 어휘 다양성이 낮았다고 보고했다. 접속부사 빈도와 다양성에는 유의한 차이가 없었다(초록 기준).
+
 ## 출처
 
 - Park 외, "KatFishNet: Detecting LLM-Generated Korean Text through Linguistic Feature Analysis", ACL 2025. https://aclanthology.org/2025.acl-long.1030 · https://arxiv.org/abs/2503.00032 (HTML v5로 확인)
@@ -70,3 +93,7 @@ Beyond Surface Cues 연구는 LLM 5종이 쓰거나 다듬은 글로 탐지기�
 - im-not-ai `skills/humanize-korean/references/ai-tell-taxonomy.md` I-1, DS-4. https://github.com/epoko77-ai/im-not-ai
 - ITWorld, "무하유, GPT킬러 기능 업데이트… GPT-4o 생성 문장까지 탐지", 2024-06-26. https://www.itworld.co.kr/article/3561443/
 - 동아일보, "직접 쓴 자소서를 'AI가 작성, 불합격'… AI 판독기 부작용 잇달아", 2025-11-06. https://v.daum.net/v/W1qYxCMV03
+- KatFish 데이터셋. https://github.com/Shinwoo-Park/katfishnet/tree/main/katfish_dataset (2026-12-23에 내려받아 직접 셈)
+- 박서윤 외, 「GPT-4를 활용한 인간과 인공지능의 한국어 사용 양상 비교 연구」, 국어국문학 206, 2024. https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003069022 (초록으로 확인)
+- 박종향·김은영, 「생성형 AI 텍스트와 인간 텍스트의 내용 및 문체 비교 연구」, 교양교육연구 19(6), 2025. https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003291987 (초록으로 확인)
+- Google Search Central, "Creating helpful, reliable, people-first content". https://developers.google.com/search/docs/fundamentals/creating-helpful-content

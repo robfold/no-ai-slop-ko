@@ -61,7 +61,7 @@ STE-KO `0.3`의 우선순위는 여기서도 그대로다. 안전 경고, 수치
 
 ## 한국어 패턴
 
-편집이나 탐지를 시작하기 전에 [references/korean-patterns.md](references/korean-patterns.md)를 읽어라. 목록은 금칙어 사전이 아니라 문맥별 점검 신호다. 전문용어, 예의, 불확실성을 기계적으로 없애지 마라. 7절 「고치지 말 것」은 사람 글에 더 많거나 장르상 정상인 표지다.
+편집이나 탐지를 시작하기 전에 [references/korean-patterns.md](references/korean-patterns.md)를 읽어라. 장르별 기준은 같은 문서의 「장르별 판단」에 있다. 목록은 금칙어 사전이 아니라 문맥별 점검 신호다. 전문용어, 예의, 불확실성을 기계적으로 없애지 마라. 7절 「고치지 말 것」은 사람 글에 더 많거나 장르상 정상인 표지다.
 
 패턴의 측정 근거와 탐지기의 한계는 [references/research.md](references/research.md)에 있다. 누가 AI가 썼는지 물으면 판정하지 마라. 판정하지 않는 이유는 이 문서를 들어 설명하라.
 
