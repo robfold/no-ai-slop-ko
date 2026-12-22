@@ -62,16 +62,17 @@ python3 ~/.agents/skills/no-ai-slop-ko/scripts/check_edit.py 원문.txt 편집�
 
 신호가 없으면 `신호 없음.`을 출력하고 0으로 끝납니다. 신호가 있으면 종류와 해당 문장을 출력하고 1로 끝납니다. 신호는 판정이 아닙니다. 완곡 표현을 지운 것이 의도한 편집인지는 사람이 확인합니다. `--json`을 붙이면 JSON으로 출력합니다. 입력 파일은 UTF-8이어야 합니다.
 
-스크립트가 잡지 못하는 변화도 있습니다. 한 문장 안의 부정 둘 중 하나만 지운 경우, `-어서`·`-니까`로 만든 인과, 인과 방향을 뒤집은 경우, `두 배`처럼 한글로 쓴 수, 일부 문장만 바뀐 높임 단계가 그렇습니다. 그래서 스크립트는 `eval.md` 점검을 대신하지 않습니다.
+스크립트가 잡지 못하는 변화도 있습니다. 한 문장 안의 부정 둘 중 하나만 지운 경우, `-어서`·`-니까`로 만든 인과, 인과 방향을 뒤집은 경우, `두 배`처럼 한글로 쓴 수, 일부 문장만 바뀐 높임 단계가 그렇습니다. 부분 부정, 조건, 검색 핵심어, 평가 강도, `~더라` 종결, `시도했다`의 범위도 신호가 없을 수 있습니다. 사례와 이유는 [over-edit-failures.md](skills/no-ai-slop-ko/references/over-edit-failures.md)에 있습니다. 그래서 스크립트는 `eval.md` 점검을 대신하지 않습니다.
 
 ## 구성
 
 - `skills/no-ai-slop-ko/SKILL.md` — 편집 원칙, 주장 강도 단계, 출처 경계, 작업 순서
 - `skills/no-ai-slop-ko/references/korean-patterns.md` — 한국어 AI 문체 패턴 6개 범주와 고치지 말 것
 - `skills/no-ai-slop-ko/references/research.md` — 측정 근거, 탐지기의 한계, 출처
+- `skills/no-ai-slop-ko/references/over-edit-failures.md` — 과교정 실패 사례와 스크립트가 못 잡는 유형
 - `skills/no-ai-slop-ko/eval.md` — 편집을 돌려주기 전 자기 점검표
 - `skills/no-ai-slop-ko/scripts/check_edit.py` — 편집 전후 대조 스크립트(선택)
-- `tests/` — golden 사례와 회귀 테스트. `python3 -m unittest discover -s tests`로 돌립니다.
+- `tests/` — golden 사례, 과교정 회귀 사례, 구조 검사. `python3 -m unittest discover -s tests`로 돌립니다.
 
 패턴 목록은 **금칙어 사전이 아닙니다.** 독자, 매체, 필자의 말투를 먼저 보고 실제로 문장을 흐리는 것만 고칩니다.
 

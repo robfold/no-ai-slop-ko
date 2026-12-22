@@ -73,7 +73,7 @@ STE-KO `0.3`의 우선순위는 여기서도 그대로다. 안전 경고, 수치
 4. `references/korean-patterns.md`를 읽고 해당 패턴만 찾아라.
 5. 탐지 요청이면 발견 사항만 반환하고 멈춰라.
 6. 편집 요청이면 최소한으로 고쳐라.
-7. 셸을 쓸 수 있으면 원문과 편집문을 파일로 저장하고 `python3 <이 스킬 폴더>/scripts/check_edit.py 원문.txt 편집문.txt`를 돌려라. 신호마다 의도한 편집인지 확인하고 의도하지 않은 변화는 되돌려라. 신호는 판정이 아니다.
+7. 셸을 쓸 수 있으면 원문과 편집문을 파일로 저장하고 `python3 <이 스킬 폴더>/scripts/check_edit.py 원문.txt 편집문.txt`를 돌려라. 신호마다 의도한 편집인지 확인하고 의도하지 않은 변화는 되돌려라. 신호는 판정이 아니다. 신호가 없어도 [references/over-edit-failures.md](references/over-edit-failures.md)의 과교정 유형은 남을 수 있다.
 8. [eval.md](eval.md)를 직접 읽고 모든 항목을 점검하라.
 9. 실패 항목을 고친 뒤 편집 전문과 `바꾼 점`을 반환하라.
 

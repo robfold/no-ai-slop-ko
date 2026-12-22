@@ -104,7 +104,7 @@ NUMBER = re.compile(
     r"(?:%|퍼센트|배|명|건|개월|개|원|만|억|조|분|초|시간|일|주|년|월|위|점|회|차|포인트)?"
 )
 
-HAPSYO = ("니다", "십시오", "시오", "십시다", "읍시다", "합시다")
+HAPSYO = ("십시오", "시오", "십시다", "읍시다", "합시다")
 HAEYO = ("요", "죠")
 NOUNS_ENDING_YO = ("필요", "중요", "주요", "수요", "소요", "강요")
 PLAIN = ("다", "냐", "니", "자", "라", "어", "아", "지", "야", "네", "군", "걸", "까", "게", "래", "대")
@@ -206,7 +206,12 @@ def _register(sentence: str) -> str | None:
     if word.endswith("니까"):
         # `합니까`·`습니까`는 합니다체, `하니까`는 반말이다.
         return "hapsyo" if len(word) >= 3 and _has_bieup_batchim(word[-3]) else "plain"
-    if word.endswith(HAPSYO):
+    if word.endswith("니다"):
+        # `합니다`·`입니다`·`습니다`·`아닙니다`는 앞 글자에 ㅂ 받침이 있다.
+        # `아니다`·`지니다`·`다니다`는 해라체라서 합니다체로 보지 않는다.
+        if len(word) >= 3 and _has_bieup_batchim(word[-3]):
+            return "hapsyo"
+    elif word.endswith(HAPSYO):
         return "hapsyo"
     if word.endswith(NOUNS_ENDING_YO):
         return None

@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "skills" / "no-ai-slop-ko" / "scripts" / "check_edit.py"
 CASES = json.loads((ROOT / "tests" / "golden" / "cases.json").read_text(encoding="utf-8"))
+OVER_EDIT_CASES = json.loads((ROOT / "tests" / "golden" / "over_edit_cases.json").read_text(encoding="utf-8"))["cases"]
 
 spec = importlib.util.spec_from_file_location("check_edit", SCRIPT)
 check_edit = importlib.util.module_from_spec(spec)
@@ -38,6 +39,60 @@ class GoldenCasesTest(unittest.TestCase):
         for case in CASES:
             with self.subTest(case=case["id"]):
                 self.assertEqual(check_edit.analyze(case["before"], case["before"]), [])
+
+
+class RegisterClassificationTest(unittest.TestCase):
+    def test_plain_nida_endings_are_not_hapsyo(self):
+        for sentence in (
+            "이번 결과는 확정안이 아니다.",
+            "그는 팀의 신뢰를 지니다.",
+            "매일 이 길로 다니다.",
+        ):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(check_edit._register(sentence), "plain")
+
+    def test_true_hapsyo_nida_endings_stay_hapsyo(self):
+        for sentence in (
+            "검토를 부탁드립니다.",
+            "이 문서는 확정안입니다.",
+            "자료는 내일 공유드리겠습니다.",
+            "이 문서는 확정안이 아닙니다.",
+            "추가 확인이 필요합니다.",
+            "매일 이 길로 다닙니다.",
+        ):
+            with self.subTest(sentence=sentence):
+                self.assertEqual(check_edit._register(sentence), "hapsyo")
+
+    def test_plain_anida_safe_edit_does_not_flag_register(self):
+        before = "이번 배포에서 모든 테스트가 통과한 것은 아니다. 결제 모듈 테스트 두 건은 아직 실패 상태로 남아 있다."
+        after = "이번 배포에서 모든 테스트가 통과하지는 않았다. 결제 모듈 테스트 두 건은 아직 실패 상태로 남아 있다."
+        kinds = {s["kind"] for s in check_edit.analyze(before, after)}
+        self.assertEqual(kinds, set())
+
+
+class OverEditCasesTest(unittest.TestCase):
+    def test_cases_cover_detected_and_blind_failures(self):
+        self.assertEqual(len(OVER_EDIT_CASES), 15)
+        self.assertTrue(any(c["slips_through"] for c in OVER_EDIT_CASES))
+        self.assertTrue(any(not c["slips_through"] for c in OVER_EDIT_CASES))
+
+    def test_safe_edits_have_no_signal(self):
+        for case in OVER_EDIT_CASES:
+            with self.subTest(case=case["id"]):
+                kinds = {s["kind"] for s in check_edit.analyze(case["before"], case["safe"])}
+                self.assertEqual(kinds, set(case["safe_signals"]), case["why"])
+
+    def test_bad_edits_match_documented_signals(self):
+        for case in OVER_EDIT_CASES:
+            with self.subTest(case=case["id"]):
+                kinds = {s["kind"] for s in check_edit.analyze(case["before"], case["bad"])}
+                expected = set(case["bad_signals"])
+                if case["slips_through"]:
+                    self.assertEqual(kinds, set(), case["failure_type"])
+                    self.assertEqual(expected, set())
+                else:
+                    self.assertTrue(expected, case["failure_type"])
+                    self.assertTrue(expected <= kinds, f"{case['failure_type']}: {kinds}")
 
 
 class CommandLineTest(unittest.TestCase):
